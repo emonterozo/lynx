@@ -1,12 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:isar/isar.dart';
 import 'package:lynx/data/models/budget.dart';
 import 'package:lynx/data/models/credit_card.dart';
 import 'package:lynx/data/models/loan.dart';
 import 'package:lynx/data/models/transaction.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:get_it/get_it.dart';
+
 import 'core/theme.dart';
 import 'data/models/person.dart';
 import 'data/models/wallet.dart';
@@ -86,19 +87,12 @@ class _MainNavigationState extends State<MainNavigation> {
         ),
         child: FloatingActionButton(
           onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => TransactionForm()),
-            );
+            Navigator.push(context, MaterialPageRoute(builder: (_) => TransactionForm()));
           },
           backgroundColor: LynxTheme.primary,
           elevation: 0,
           shape: const CircleBorder(),
-          child: const HugeIcon(
-            icon: HugeIcons.strokeRoundedAdd02,
-            color: Colors.white,
-            size: 28,
-          ),
+          child: const HugeIcon(icon: HugeIcons.strokeRoundedAdd02, color: Colors.white, size: 28),
         ),
       ),
 
@@ -111,27 +105,11 @@ class _MainNavigationState extends State<MainNavigation> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _buildTabItem(
-              index: 0,
-              icon: HugeIcons.strokeRoundedHome07,
-              label: "Home",
-            ),
-            _buildTabItem(
-              index: 1,
-              icon: HugeIcons.strokeRoundedChartAnalysis,
-              label: "Analytics",
-            ),
+            _buildTabItem(index: 0, icon: HugeIcons.strokeRoundedHome07, label: 'Home'),
+            _buildTabItem(index: 1, icon: HugeIcons.strokeRoundedChartAnalysis, label: 'Analytics'),
             const SizedBox(width: 48),
-            _buildTabItem(
-              index: 2,
-              icon: HugeIcons.strokeRoundedProgress04,
-              label: "Loans",
-            ),
-            _buildTabItem(
-              index: 3,
-              icon: HugeIcons.strokeRoundedSettings01,
-              label: "Settings",
-            ),
+            _buildTabItem(index: 2, icon: HugeIcons.strokeRoundedProgress04, label: 'Loans'),
+            _buildTabItem(index: 3, icon: HugeIcons.strokeRoundedSettings01, label: 'Settings'),
           ],
         ),
       ),
@@ -143,7 +121,7 @@ class _MainNavigationState extends State<MainNavigation> {
     required List<List<dynamic>> icon,
     required String label,
   }) {
-    bool isSelected = _currentTabIndex == index;
+    final bool isSelected = _currentTabIndex == index;
     return GestureDetector(
       onTap: () {
         setState(() => _currentTabIndex = index);
