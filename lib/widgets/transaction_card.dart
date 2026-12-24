@@ -17,9 +17,11 @@ class TransactionCard extends StatefulWidget {
     required this.transactionType,
     required this.transactionNote,
     required this.transactionSource,
+    required this.transactionFee,
     required this.amount,
     required this.date,
     this.onTap,
+    this.walletSource,
   });
 
   final FlowType transactionFlowType;
@@ -28,8 +30,10 @@ class TransactionCard extends StatefulWidget {
   final String transactionNote;
   final String transactionSource;
   final double amount;
+  final double transactionFee;
   final DateTime date;
   final VoidCallback? onTap;
+  final String? walletSource;
 
   @override
   State<TransactionCard> createState() => _TransactionCardState();
@@ -38,14 +42,20 @@ class TransactionCard extends StatefulWidget {
 class _TransactionCardState extends State<TransactionCard> {
   @override
   Widget build(BuildContext context) {
-    final isExpense = widget.transactionFlowType == FlowType.expense;
-    final sign = isExpense ? "-" : "+";
-    final color = isExpense ? LynxTheme.error : LynxTheme.success;
+    final bool isIncome;
+
+    if (widget.walletSource != null && widget.walletSource != widget.transactionSource) {
+      isIncome = true;
+    } else {
+      isIncome = widget.transactionFlowType == FlowType.income;
+    }
+    final sign = isIncome ? "+" : "-";
+    final color = isIncome ? LynxTheme.success : LynxTheme.error;
 
     final formattedDate = dateFormat.format(widget.date);
 
     final formattedAmount =
-        "$sign₱${NumberUtils.currencyFormatter(widget.amount)}";
+        "$sign₱${NumberUtils.currencyFormatter(widget.amount + widget.transactionFee)}";
 
     return GestureDetector(
       onTap: () {

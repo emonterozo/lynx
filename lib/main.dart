@@ -3,7 +3,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:isar/isar.dart';
 import 'package:lynx/data/models/budget.dart';
 import 'package:lynx/data/models/credit_card.dart';
-import 'package:lynx/data/models/debt_obligation.dart';
+import 'package:lynx/data/models/loan.dart';
 import 'package:lynx/data/models/transaction.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:get_it/get_it.dart';
@@ -25,7 +25,7 @@ void main() async {
     WalletSchema,
     CreditCardSchema,
     PersonSchema,
-    DebtObligationSchema,
+    LoanSchema,
     BudgetSchema,
     TransactionSchema,
   ], directory: dir.path);
@@ -124,8 +124,8 @@ class _MainNavigationState extends State<MainNavigation> {
             const SizedBox(width: 48),
             _buildTabItem(
               index: 2,
-              icon: HugeIcons.strokeRoundedPiggyBank,
-              label: "Vault",
+              icon: HugeIcons.strokeRoundedProgress04,
+              label: "Loans",
             ),
             _buildTabItem(
               index: 3,

@@ -163,7 +163,7 @@ class _CreditCardFormState extends State<CreditCardForm> {
                         ),
                         const SizedBox(height: 16),
                         CustomTextField(
-                          label: "Credit card billing cycle day",
+                          label: "Credit card cut-off day",
                           hint: "15th of the month",
                           controller: _billingDayController,
                           keyboardType: const TextInputType.numberWithOptions(),

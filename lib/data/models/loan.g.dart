@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'debt_obligation.dart';
+part of 'loan.dart';
 
 // **************************************************************************
 // IsarCollectionGenerator
@@ -9,22 +9,22 @@ part of 'debt_obligation.dart';
 // coverage:ignore-file
 // ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
 
-extension GetDebtObligationCollection on Isar {
-  IsarCollection<DebtObligation> get debtObligations => this.collection();
+extension GetLoanCollection on Isar {
+  IsarCollection<Loan> get loans => this.collection();
 }
 
-const DebtObligationSchema = CollectionSchema(
-  name: r'DebtObligation',
-  id: -6912677903747349521,
+const LoanSchema = CollectionSchema(
+  name: r'Loan',
+  id: 3165146227223573679,
   properties: {
-    r'cardId': PropertySchema(
+    r'completedInstallments': PropertySchema(
       id: 0,
-      name: r'cardId',
+      name: r'completedInstallments',
       type: IsarType.long,
     ),
-    r'completedInstallments': PropertySchema(
+    r'creditCardId': PropertySchema(
       id: 1,
-      name: r'completedInstallments',
+      name: r'creditCardId',
       type: IsarType.long,
     ),
     r'isActive': PropertySchema(
@@ -66,25 +66,25 @@ const DebtObligationSchema = CollectionSchema(
       id: 9,
       name: r'type',
       type: IsarType.string,
-      enumMap: _DebtObligationtypeEnumValueMap,
+      enumMap: _LoantypeEnumValueMap,
     )
   },
-  estimateSize: _debtObligationEstimateSize,
-  serialize: _debtObligationSerialize,
-  deserialize: _debtObligationDeserialize,
-  deserializeProp: _debtObligationDeserializeProp,
+  estimateSize: _loanEstimateSize,
+  serialize: _loanSerialize,
+  deserialize: _loanDeserialize,
+  deserializeProp: _loanDeserializeProp,
   idName: r'id',
   indexes: {},
   links: {},
   embeddedSchemas: {},
-  getId: _debtObligationGetId,
-  getLinks: _debtObligationGetLinks,
-  attach: _debtObligationAttach,
+  getId: _loanGetId,
+  getLinks: _loanGetLinks,
+  attach: _loanAttach,
   version: '3.1.0+1',
 );
 
-int _debtObligationEstimateSize(
-  DebtObligation object,
+int _loanEstimateSize(
+  Loan object,
   List<int> offsets,
   Map<Type, List<int>> allOffsets,
 ) {
@@ -94,14 +94,14 @@ int _debtObligationEstimateSize(
   return bytesCount;
 }
 
-void _debtObligationSerialize(
-  DebtObligation object,
+void _loanSerialize(
+  Loan object,
   IsarWriter writer,
   List<int> offsets,
   Map<Type, List<int>> allOffsets,
 ) {
-  writer.writeLong(offsets[0], object.cardId);
-  writer.writeLong(offsets[1], object.completedInstallments);
+  writer.writeLong(offsets[0], object.completedInstallments);
+  writer.writeLong(offsets[1], object.creditCardId);
   writer.writeBool(offsets[2], object.isActive);
   writer.writeDouble(offsets[3], object.monthlyPayment);
   writer.writeDateTime(offsets[4], object.nextDueDate);
@@ -112,15 +112,15 @@ void _debtObligationSerialize(
   writer.writeString(offsets[9], object.type.name);
 }
 
-DebtObligation _debtObligationDeserialize(
+Loan _loanDeserialize(
   Id id,
   IsarReader reader,
   List<int> offsets,
   Map<Type, List<int>> allOffsets,
 ) {
-  final object = DebtObligation();
-  object.cardId = reader.readLongOrNull(offsets[0]);
-  object.completedInstallments = reader.readLong(offsets[1]);
+  final object = Loan();
+  object.completedInstallments = reader.readLong(offsets[0]);
+  object.creditCardId = reader.readLongOrNull(offsets[1]);
   object.id = id;
   object.isActive = reader.readBool(offsets[2]);
   object.monthlyPayment = reader.readDouble(offsets[3]);
@@ -129,13 +129,12 @@ DebtObligation _debtObligationDeserialize(
   object.title = reader.readString(offsets[6]);
   object.totalAmount = reader.readDouble(offsets[7]);
   object.totalInstallments = reader.readLong(offsets[8]);
-  object.type =
-      _DebtObligationtypeValueEnumMap[reader.readStringOrNull(offsets[9])] ??
-          DebtType.installment;
+  object.type = _LoantypeValueEnumMap[reader.readStringOrNull(offsets[9])] ??
+      LoanType.installment;
   return object;
 }
 
-P _debtObligationDeserializeProp<P>(
+P _loanDeserializeProp<P>(
   IsarReader reader,
   int propertyId,
   int offset,
@@ -143,9 +142,9 @@ P _debtObligationDeserializeProp<P>(
 ) {
   switch (propertyId) {
     case 0:
-      return (reader.readLongOrNull(offset)) as P;
-    case 1:
       return (reader.readLong(offset)) as P;
+    case 1:
+      return (reader.readLongOrNull(offset)) as P;
     case 2:
       return (reader.readBool(offset)) as P;
     case 3:
@@ -161,51 +160,46 @@ P _debtObligationDeserializeProp<P>(
     case 8:
       return (reader.readLong(offset)) as P;
     case 9:
-      return (_DebtObligationtypeValueEnumMap[
-              reader.readStringOrNull(offset)] ??
-          DebtType.installment) as P;
+      return (_LoantypeValueEnumMap[reader.readStringOrNull(offset)] ??
+          LoanType.installment) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
   }
 }
 
-const _DebtObligationtypeEnumValueMap = {
+const _LoantypeEnumValueMap = {
   r'installment': r'installment',
   r'creditToCash': r'creditToCash',
   r'personalLoan': r'personalLoan',
 };
-const _DebtObligationtypeValueEnumMap = {
-  r'installment': DebtType.installment,
-  r'creditToCash': DebtType.creditToCash,
-  r'personalLoan': DebtType.personalLoan,
+const _LoantypeValueEnumMap = {
+  r'installment': LoanType.installment,
+  r'creditToCash': LoanType.creditToCash,
+  r'personalLoan': LoanType.personalLoan,
 };
 
-Id _debtObligationGetId(DebtObligation object) {
+Id _loanGetId(Loan object) {
   return object.id;
 }
 
-List<IsarLinkBase<dynamic>> _debtObligationGetLinks(DebtObligation object) {
+List<IsarLinkBase<dynamic>> _loanGetLinks(Loan object) {
   return [];
 }
 
-void _debtObligationAttach(
-    IsarCollection<dynamic> col, Id id, DebtObligation object) {
+void _loanAttach(IsarCollection<dynamic> col, Id id, Loan object) {
   object.id = id;
 }
 
-extension DebtObligationQueryWhereSort
-    on QueryBuilder<DebtObligation, DebtObligation, QWhere> {
-  QueryBuilder<DebtObligation, DebtObligation, QAfterWhere> anyId() {
+extension LoanQueryWhereSort on QueryBuilder<Loan, Loan, QWhere> {
+  QueryBuilder<Loan, Loan, QAfterWhere> anyId() {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(const IdWhereClause.any());
     });
   }
 }
 
-extension DebtObligationQueryWhere
-    on QueryBuilder<DebtObligation, DebtObligation, QWhereClause> {
-  QueryBuilder<DebtObligation, DebtObligation, QAfterWhereClause> idEqualTo(
-      Id id) {
+extension LoanQueryWhere on QueryBuilder<Loan, Loan, QWhereClause> {
+  QueryBuilder<Loan, Loan, QAfterWhereClause> idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(IdWhereClause.between(
         lower: id,
@@ -214,8 +208,7 @@ extension DebtObligationQueryWhere
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterWhereClause> idNotEqualTo(
-      Id id) {
+  QueryBuilder<Loan, Loan, QAfterWhereClause> idNotEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -237,8 +230,7 @@ extension DebtObligationQueryWhere
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterWhereClause> idGreaterThan(
-      Id id,
+  QueryBuilder<Loan, Loan, QAfterWhereClause> idGreaterThan(Id id,
       {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
@@ -247,8 +239,7 @@ extension DebtObligationQueryWhere
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterWhereClause> idLessThan(
-      Id id,
+  QueryBuilder<Loan, Loan, QAfterWhereClause> idLessThan(Id id,
       {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
@@ -257,7 +248,7 @@ extension DebtObligationQueryWhere
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterWhereClause> idBetween(
+  QueryBuilder<Loan, Loan, QAfterWhereClause> idBetween(
     Id lowerId,
     Id upperId, {
     bool includeLower = true,
@@ -274,84 +265,9 @@ extension DebtObligationQueryWhere
   }
 }
 
-extension DebtObligationQueryFilter
-    on QueryBuilder<DebtObligation, DebtObligation, QFilterCondition> {
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      cardIdIsNull() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'cardId',
-      ));
-    });
-  }
-
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      cardIdIsNotNull() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'cardId',
-      ));
-    });
-  }
-
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      cardIdEqualTo(int? value) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'cardId',
-        value: value,
-      ));
-    });
-  }
-
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      cardIdGreaterThan(
-    int? value, {
-    bool include = false,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'cardId',
-        value: value,
-      ));
-    });
-  }
-
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      cardIdLessThan(
-    int? value, {
-    bool include = false,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'cardId',
-        value: value,
-      ));
-    });
-  }
-
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      cardIdBetween(
-    int? lower,
-    int? upper, {
-    bool includeLower = true,
-    bool includeUpper = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'cardId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
-    });
-  }
-
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      completedInstallmentsEqualTo(int value) {
+extension LoanQueryFilter on QueryBuilder<Loan, Loan, QFilterCondition> {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> completedInstallmentsEqualTo(
+      int value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'completedInstallments',
@@ -360,7 +276,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
+  QueryBuilder<Loan, Loan, QAfterFilterCondition>
       completedInstallmentsGreaterThan(
     int value, {
     bool include = false,
@@ -374,8 +290,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      completedInstallmentsLessThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> completedInstallmentsLessThan(
     int value, {
     bool include = false,
   }) {
@@ -388,8 +303,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      completedInstallmentsBetween(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> completedInstallmentsBetween(
     int lower,
     int upper, {
     bool includeLower = true,
@@ -406,8 +320,76 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition> idEqualTo(
-      Id value) {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> creditCardIdIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(const FilterCondition.isNull(
+        property: r'creditCardId',
+      ));
+    });
+  }
+
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> creditCardIdIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(const FilterCondition.isNotNull(
+        property: r'creditCardId',
+      ));
+    });
+  }
+
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> creditCardIdEqualTo(
+      int? value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'creditCardId',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> creditCardIdGreaterThan(
+    int? value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'creditCardId',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> creditCardIdLessThan(
+    int? value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'creditCardId',
+        value: value,
+      ));
+    });
+  }
+
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> creditCardIdBetween(
+    int? lower,
+    int? upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'creditCardId',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+      ));
+    });
+  }
+
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> idEqualTo(Id value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'id',
@@ -416,8 +398,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      idGreaterThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> idGreaterThan(
     Id value, {
     bool include = false,
   }) {
@@ -430,8 +411,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      idLessThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> idLessThan(
     Id value, {
     bool include = false,
   }) {
@@ -444,7 +424,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition> idBetween(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> idBetween(
     Id lower,
     Id upper, {
     bool includeLower = true,
@@ -461,8 +441,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      isActiveEqualTo(bool value) {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> isActiveEqualTo(bool value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'isActive',
@@ -471,8 +450,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      monthlyPaymentEqualTo(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> monthlyPaymentEqualTo(
     double value, {
     double epsilon = Query.epsilon,
   }) {
@@ -485,8 +463,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      monthlyPaymentGreaterThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> monthlyPaymentGreaterThan(
     double value, {
     bool include = false,
     double epsilon = Query.epsilon,
@@ -501,8 +478,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      monthlyPaymentLessThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> monthlyPaymentLessThan(
     double value, {
     bool include = false,
     double epsilon = Query.epsilon,
@@ -517,8 +493,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      monthlyPaymentBetween(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> monthlyPaymentBetween(
     double lower,
     double upper, {
     bool includeLower = true,
@@ -537,8 +512,8 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      nextDueDateEqualTo(DateTime value) {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> nextDueDateEqualTo(
+      DateTime value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'nextDueDate',
@@ -547,8 +522,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      nextDueDateGreaterThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> nextDueDateGreaterThan(
     DateTime value, {
     bool include = false,
   }) {
@@ -561,8 +535,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      nextDueDateLessThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> nextDueDateLessThan(
     DateTime value, {
     bool include = false,
   }) {
@@ -575,8 +548,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      nextDueDateBetween(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> nextDueDateBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
@@ -593,8 +565,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      remainingBalanceEqualTo(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> remainingBalanceEqualTo(
     double value, {
     double epsilon = Query.epsilon,
   }) {
@@ -607,8 +578,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      remainingBalanceGreaterThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> remainingBalanceGreaterThan(
     double value, {
     bool include = false,
     double epsilon = Query.epsilon,
@@ -623,8 +593,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      remainingBalanceLessThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> remainingBalanceLessThan(
     double value, {
     bool include = false,
     double epsilon = Query.epsilon,
@@ -639,8 +608,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      remainingBalanceBetween(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> remainingBalanceBetween(
     double lower,
     double upper, {
     bool includeLower = true,
@@ -659,8 +627,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      titleEqualTo(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> titleEqualTo(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -673,8 +640,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      titleGreaterThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> titleGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -689,8 +655,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      titleLessThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> titleLessThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
@@ -705,8 +670,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      titleBetween(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> titleBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -725,8 +689,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      titleStartsWith(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> titleStartsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -739,8 +702,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      titleEndsWith(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> titleEndsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -753,8 +715,8 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      titleContains(String value, {bool caseSensitive = true}) {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> titleContains(String value,
+      {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.contains(
         property: r'title',
@@ -764,8 +726,8 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      titleMatches(String pattern, {bool caseSensitive = true}) {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> titleMatches(String pattern,
+      {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.matches(
         property: r'title',
@@ -775,8 +737,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      titleIsEmpty() {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> titleIsEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'title',
@@ -785,8 +746,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      titleIsNotEmpty() {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> titleIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.greaterThan(
         property: r'title',
@@ -795,8 +755,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      totalAmountEqualTo(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> totalAmountEqualTo(
     double value, {
     double epsilon = Query.epsilon,
   }) {
@@ -809,8 +768,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      totalAmountGreaterThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> totalAmountGreaterThan(
     double value, {
     bool include = false,
     double epsilon = Query.epsilon,
@@ -825,8 +783,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      totalAmountLessThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> totalAmountLessThan(
     double value, {
     bool include = false,
     double epsilon = Query.epsilon,
@@ -841,8 +798,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      totalAmountBetween(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> totalAmountBetween(
     double lower,
     double upper, {
     bool includeLower = true,
@@ -861,8 +817,8 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      totalInstallmentsEqualTo(int value) {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> totalInstallmentsEqualTo(
+      int value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'totalInstallments',
@@ -871,8 +827,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      totalInstallmentsGreaterThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> totalInstallmentsGreaterThan(
     int value, {
     bool include = false,
   }) {
@@ -885,8 +840,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      totalInstallmentsLessThan(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> totalInstallmentsLessThan(
     int value, {
     bool include = false,
   }) {
@@ -899,8 +853,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      totalInstallmentsBetween(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> totalInstallmentsBetween(
     int lower,
     int upper, {
     bool includeLower = true,
@@ -917,9 +870,8 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      typeEqualTo(
-    DebtType value, {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> typeEqualTo(
+    LoanType value, {
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
@@ -931,9 +883,8 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      typeGreaterThan(
-    DebtType value, {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> typeGreaterThan(
+    LoanType value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
@@ -947,9 +898,8 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      typeLessThan(
-    DebtType value, {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> typeLessThan(
+    LoanType value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
@@ -963,10 +913,9 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      typeBetween(
-    DebtType lower,
-    DebtType upper, {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> typeBetween(
+    LoanType lower,
+    LoanType upper, {
     bool includeLower = true,
     bool includeUpper = true,
     bool caseSensitive = true,
@@ -983,8 +932,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      typeStartsWith(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> typeStartsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -997,8 +945,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      typeEndsWith(
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> typeEndsWith(
     String value, {
     bool caseSensitive = true,
   }) {
@@ -1011,8 +958,8 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      typeContains(String value, {bool caseSensitive = true}) {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> typeContains(String value,
+      {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.contains(
         property: r'type',
@@ -1022,8 +969,8 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      typeMatches(String pattern, {bool caseSensitive = true}) {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> typeMatches(String pattern,
+      {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.matches(
         property: r'type',
@@ -1033,8 +980,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      typeIsEmpty() {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> typeIsEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'type',
@@ -1043,8 +989,7 @@ extension DebtObligationQueryFilter
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterFilterCondition>
-      typeIsNotEmpty() {
+  QueryBuilder<Loan, Loan, QAfterFilterCondition> typeIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.greaterThan(
         property: r'type',
@@ -1054,362 +999,323 @@ extension DebtObligationQueryFilter
   }
 }
 
-extension DebtObligationQueryObject
-    on QueryBuilder<DebtObligation, DebtObligation, QFilterCondition> {}
+extension LoanQueryObject on QueryBuilder<Loan, Loan, QFilterCondition> {}
 
-extension DebtObligationQueryLinks
-    on QueryBuilder<DebtObligation, DebtObligation, QFilterCondition> {}
+extension LoanQueryLinks on QueryBuilder<Loan, Loan, QFilterCondition> {}
 
-extension DebtObligationQuerySortBy
-    on QueryBuilder<DebtObligation, DebtObligation, QSortBy> {
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> sortByCardId() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'cardId', Sort.asc);
-    });
-  }
-
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByCardIdDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'cardId', Sort.desc);
-    });
-  }
-
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByCompletedInstallments() {
+extension LoanQuerySortBy on QueryBuilder<Loan, Loan, QSortBy> {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByCompletedInstallments() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'completedInstallments', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByCompletedInstallmentsDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByCompletedInstallmentsDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'completedInstallments', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> sortByIsActive() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByCreditCardId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'creditCardId', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByCreditCardIdDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'creditCardId', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByIsActive() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isActive', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByIsActiveDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByIsActiveDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isActive', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByMonthlyPayment() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByMonthlyPayment() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'monthlyPayment', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByMonthlyPaymentDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByMonthlyPaymentDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'monthlyPayment', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByNextDueDate() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByNextDueDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'nextDueDate', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByNextDueDateDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByNextDueDateDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'nextDueDate', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByRemainingBalance() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByRemainingBalance() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'remainingBalance', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByRemainingBalanceDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByRemainingBalanceDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'remainingBalance', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> sortByTitle() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByTitle() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> sortByTitleDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByTitleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByTotalAmount() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByTotalAmount() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'totalAmount', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByTotalAmountDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByTotalAmountDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'totalAmount', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByTotalInstallments() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByTotalInstallments() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'totalInstallments', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      sortByTotalInstallmentsDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByTotalInstallmentsDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'totalInstallments', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> sortByType() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByType() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'type', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> sortByTypeDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> sortByTypeDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'type', Sort.desc);
     });
   }
 }
 
-extension DebtObligationQuerySortThenBy
-    on QueryBuilder<DebtObligation, DebtObligation, QSortThenBy> {
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> thenByCardId() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'cardId', Sort.asc);
-    });
-  }
-
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByCardIdDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'cardId', Sort.desc);
-    });
-  }
-
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByCompletedInstallments() {
+extension LoanQuerySortThenBy on QueryBuilder<Loan, Loan, QSortThenBy> {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByCompletedInstallments() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'completedInstallments', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByCompletedInstallmentsDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByCompletedInstallmentsDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'completedInstallments', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> thenById() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByCreditCardId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'creditCardId', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByCreditCardIdDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'creditCardId', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenById() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> thenByIdDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> thenByIsActive() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByIsActive() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isActive', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByIsActiveDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByIsActiveDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isActive', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByMonthlyPayment() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByMonthlyPayment() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'monthlyPayment', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByMonthlyPaymentDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByMonthlyPaymentDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'monthlyPayment', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByNextDueDate() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByNextDueDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'nextDueDate', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByNextDueDateDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByNextDueDateDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'nextDueDate', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByRemainingBalance() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByRemainingBalance() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'remainingBalance', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByRemainingBalanceDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByRemainingBalanceDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'remainingBalance', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> thenByTitle() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByTitle() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> thenByTitleDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByTitleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByTotalAmount() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByTotalAmount() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'totalAmount', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByTotalAmountDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByTotalAmountDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'totalAmount', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByTotalInstallments() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByTotalInstallments() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'totalInstallments', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy>
-      thenByTotalInstallmentsDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByTotalInstallmentsDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'totalInstallments', Sort.desc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> thenByType() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByType() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'type', Sort.asc);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QAfterSortBy> thenByTypeDesc() {
+  QueryBuilder<Loan, Loan, QAfterSortBy> thenByTypeDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'type', Sort.desc);
     });
   }
 }
 
-extension DebtObligationQueryWhereDistinct
-    on QueryBuilder<DebtObligation, DebtObligation, QDistinct> {
-  QueryBuilder<DebtObligation, DebtObligation, QDistinct> distinctByCardId() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'cardId');
-    });
-  }
-
-  QueryBuilder<DebtObligation, DebtObligation, QDistinct>
-      distinctByCompletedInstallments() {
+extension LoanQueryWhereDistinct on QueryBuilder<Loan, Loan, QDistinct> {
+  QueryBuilder<Loan, Loan, QDistinct> distinctByCompletedInstallments() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'completedInstallments');
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QDistinct> distinctByIsActive() {
+  QueryBuilder<Loan, Loan, QDistinct> distinctByCreditCardId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'creditCardId');
+    });
+  }
+
+  QueryBuilder<Loan, Loan, QDistinct> distinctByIsActive() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'isActive');
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QDistinct>
-      distinctByMonthlyPayment() {
+  QueryBuilder<Loan, Loan, QDistinct> distinctByMonthlyPayment() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'monthlyPayment');
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QDistinct>
-      distinctByNextDueDate() {
+  QueryBuilder<Loan, Loan, QDistinct> distinctByNextDueDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'nextDueDate');
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QDistinct>
-      distinctByRemainingBalance() {
+  QueryBuilder<Loan, Loan, QDistinct> distinctByRemainingBalance() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'remainingBalance');
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QDistinct> distinctByTitle(
+  QueryBuilder<Loan, Loan, QDistinct> distinctByTitle(
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'title', caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QDistinct>
-      distinctByTotalAmount() {
+  QueryBuilder<Loan, Loan, QDistinct> distinctByTotalAmount() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'totalAmount');
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QDistinct>
-      distinctByTotalInstallments() {
+  QueryBuilder<Loan, Loan, QDistinct> distinctByTotalInstallments() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'totalInstallments');
     });
   }
 
-  QueryBuilder<DebtObligation, DebtObligation, QDistinct> distinctByType(
+  QueryBuilder<Loan, Loan, QDistinct> distinctByType(
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'type', caseSensitive: caseSensitive);
@@ -1417,74 +1323,68 @@ extension DebtObligationQueryWhereDistinct
   }
 }
 
-extension DebtObligationQueryProperty
-    on QueryBuilder<DebtObligation, DebtObligation, QQueryProperty> {
-  QueryBuilder<DebtObligation, int, QQueryOperations> idProperty() {
+extension LoanQueryProperty on QueryBuilder<Loan, Loan, QQueryProperty> {
+  QueryBuilder<Loan, int, QQueryOperations> idProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'id');
     });
   }
 
-  QueryBuilder<DebtObligation, int?, QQueryOperations> cardIdProperty() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'cardId');
-    });
-  }
-
-  QueryBuilder<DebtObligation, int, QQueryOperations>
-      completedInstallmentsProperty() {
+  QueryBuilder<Loan, int, QQueryOperations> completedInstallmentsProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'completedInstallments');
     });
   }
 
-  QueryBuilder<DebtObligation, bool, QQueryOperations> isActiveProperty() {
+  QueryBuilder<Loan, int?, QQueryOperations> creditCardIdProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'creditCardId');
+    });
+  }
+
+  QueryBuilder<Loan, bool, QQueryOperations> isActiveProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'isActive');
     });
   }
 
-  QueryBuilder<DebtObligation, double, QQueryOperations>
-      monthlyPaymentProperty() {
+  QueryBuilder<Loan, double, QQueryOperations> monthlyPaymentProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'monthlyPayment');
     });
   }
 
-  QueryBuilder<DebtObligation, DateTime, QQueryOperations>
-      nextDueDateProperty() {
+  QueryBuilder<Loan, DateTime, QQueryOperations> nextDueDateProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'nextDueDate');
     });
   }
 
-  QueryBuilder<DebtObligation, double, QQueryOperations>
-      remainingBalanceProperty() {
+  QueryBuilder<Loan, double, QQueryOperations> remainingBalanceProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'remainingBalance');
     });
   }
 
-  QueryBuilder<DebtObligation, String, QQueryOperations> titleProperty() {
+  QueryBuilder<Loan, String, QQueryOperations> titleProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'title');
     });
   }
 
-  QueryBuilder<DebtObligation, double, QQueryOperations> totalAmountProperty() {
+  QueryBuilder<Loan, double, QQueryOperations> totalAmountProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'totalAmount');
     });
   }
 
-  QueryBuilder<DebtObligation, int, QQueryOperations>
-      totalInstallmentsProperty() {
+  QueryBuilder<Loan, int, QQueryOperations> totalInstallmentsProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'totalInstallments');
     });
   }
 
-  QueryBuilder<DebtObligation, DebtType, QQueryOperations> typeProperty() {
+  QueryBuilder<Loan, LoanType, QQueryOperations> typeProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'type');
     });

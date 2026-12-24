@@ -1,32 +1,32 @@
 import 'package:isar/isar.dart';
 import '../../core/enums/app_enums.dart';
 
-part 'debt_obligation.g.dart';
+part 'loan.g.dart';
 
 @collection
-class DebtObligation {
+class Loan {
   Id id = Isar.autoIncrement;
 
-  int? cardId;
+  int? creditCardId;
 
   late String title;
   late double totalAmount;
   late double remainingBalance;
-  
+
   late int totalInstallments;
   late int completedInstallments;
   late double monthlyPayment;
   late DateTime nextDueDate;
-  
+
   @Enumerated(EnumType.name)
-  late DebtType type;
-  
+  late LoanType type;
+
   late bool isActive;
 
-  DebtObligation();
+  Loan();
 
-  factory DebtObligation.create({
-    int? cardId,
+  factory Loan.create({
+    int? creditCardId,
     required String title,
     required double totalAmount,
     required double remainingBalance,
@@ -34,11 +34,11 @@ class DebtObligation {
     required int completedInstallments,
     required double monthlyPayment,
     required DateTime nextDueDate,
-    required DebtType type,
+    required LoanType type,
     required bool isActive,
   }) {
-    return DebtObligation()
-      ..cardId = cardId
+    return Loan()
+      ..creditCardId = creditCardId
       ..title = title
       ..totalAmount = totalAmount
       ..remainingBalance = remainingBalance

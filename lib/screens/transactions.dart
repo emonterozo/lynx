@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:isar/isar.dart';
-import '../core/enums/app_enums.dart';
+import '../core/services/transaction_service.dart';
 import '../core/theme.dart';
-import '../data/models/credit_card.dart';
-import '../data/models/person.dart';
+import '../core/utils/cycle_utils.dart';
 import '../data/models/transaction.dart';
-import '../data/models/wallet.dart';
 import '../presentation/models/transaction_with_source.dart';
 import '../widgets/custom_app_bar.dart';
 import '../widgets/custom_date_picker_field.dart';
@@ -45,105 +43,66 @@ class _TransactionsState extends State<Transactions> {
     });
   }
 
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   Future<void> _loadMore() async {
-    print("load more");
-    setState(() => isLoading = true);
+    if (isLoading || !hasMore) return;
 
-    try {
-      List<Transaction> newItems;
+    setState(() {
+      isLoading = true;
+    });
 
-      if (selectedDate != null) {
-        final start = DateTime(
-          selectedDate!.year,
-          selectedDate!.month,
-          selectedDate!.day,
-        );
+    List<Transaction> transactionData;
 
-        final end = start.add(const Duration(days: 1));
+    if (selectedDate != null) {
+      final start = DateTime(
+        selectedDate!.year,
+        selectedDate!.month,
+        selectedDate!.day,
+      );
 
-        newItems = await _isar.transactions
-            .where()
-            .dateBetween(start, end)
-            .sortByDateDesc()
-            .offset(offset)
-            .limit(limit)
-            .findAll();
-      } else {
-        newItems = await _isar.transactions
-            .where()
-            .sortByDateDesc()
-            .offset(offset)
-            .limit(limit)
-            .findAll();
-      }
+      final selectedStart = CycleUtils.startOfDay(start);
+      final selectedEnd = CycleUtils.endOfDay(start);
 
-      if (newItems.isEmpty) {
-        setState(() {
-          isLoading = false;
-          hasMore = false;
-        });
-        return;
-      }
+      transactionData = await _isar.transactions
+          .where()
+          .dateBetween(selectedStart, selectedEnd)
+          .sortByDateDesc()
+          .offset(offset)
+          .limit(limit)
+          .findAll();
+    } else {
+      transactionData = await _isar.transactions
+          .where()
+          .sortByDateDesc()
+          .offset(offset)
+          .limit(limit)
+          .findAll();
+    }
 
-      final walletIds = <int>{};
-      final cardIds = <int>{};
-      final personIds = <int>{};
-
-      for (final t in newItems) {
-        switch (t.sourceType) {
-          case SourceType.wallet:
-            walletIds.add(t.sourceId);
-            break;
-          case SourceType.creditCard:
-            cardIds.add(t.sourceId);
-            break;
-          case SourceType.person:
-            personIds.add(t.sourceId);
-            break;
-        }
-      }
-
-      final wallets = await _isar.wallets.getAll(walletIds.toList());
-      final cards = await _isar.creditCards.getAll(cardIds.toList());
-      final persons = await _isar.persons.getAll(personIds.toList());
-
-      final walletMap = {for (final w in wallets) w!.id: w.name};
-      final cardMap = {for (final c in cards) c!.id: c.name};
-      final personMap = {for (final p in persons) p!.id: p.name};
-
-      final enriched = newItems.map((t) {
-        String sourceName = "";
-
-        switch (t.sourceType) {
-          case SourceType.wallet:
-            sourceName = walletMap[t.sourceId] ?? "";
-            break;
-          case SourceType.creditCard:
-            sourceName = cardMap[t.sourceId] ?? "";
-            break;
-          case SourceType.person:
-            sourceName = personMap[t.sourceId] ?? "";
-            break;
-        }
+    final enriched = await Future.wait(
+      transactionData.map((t) async {
+        final sourceName = await TransactionService(
+          _isar,
+        ).getSourceName(sourceType: t.sourceType, sourceId: t.sourceId);
 
         return TransactionWithSource(transaction: t, sourceName: sourceName);
-      }).toList();
+      }),
+    );
 
-      setState(() {
-        offset += newItems.length;
-        transactions.addAll(enriched);
-        isLoading = false;
+    setState(() {
+      transactions.addAll(enriched);
+      offset += transactionData.length;
+      isLoading = false;
 
-        if (newItems.length < limit) {
-          hasMore = false;
-        }
-      });
-    } catch (e) {
-      setState(() {
-        isLoading = false;
-      });
-      rethrow;
-    }
+      if (transactionData.length < limit) {
+        hasMore = false;
+      }
+    });
   }
 
   void _resetPagination() {
@@ -228,6 +187,7 @@ class _TransactionsState extends State<Transactions> {
                             transactionType: transaction.type,
                             transactionNote: transaction.note,
                             transactionSource: source,
+                            transactionFee: transaction.fee ?? 0,
                             amount: transaction.amount,
                             date: transaction.date,
                           );

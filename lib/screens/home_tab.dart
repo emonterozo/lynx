@@ -7,6 +7,7 @@ import 'package:lynx/data/models/person.dart';
 import 'package:lynx/screens/budget.dart';
 import 'package:lynx/screens/credit_card_form.dart';
 import 'package:lynx/screens/transactions.dart';
+import 'package:lynx/screens/wallet.dart';
 import 'package:lynx/screens/wallet_form.dart';
 import '../core/enums/app_enums.dart';
 import '../core/theme.dart';
@@ -164,7 +165,16 @@ class _HomeTabState extends State<HomeTab> {
                               itemCount: wallets.length,
                               itemBuilder: (index) => WalletCard(
                                 account: wallets[index],
-                                onTap: () {},
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => WalletScreen(
+                                        walletId: wallets[index].id,
+                                      ),
+                                    ),
+                                  );
+                                },
                               ),
                             ),
                     ],
@@ -388,6 +398,7 @@ class _HomeTabState extends State<HomeTab> {
                                       transactionType: transaction.type,
                                       transactionNote: transaction.note,
                                       transactionSource: source,
+                                      transactionFee: transaction.fee ?? 0,
                                       amount: transaction.amount,
                                       date: transaction.date,
                                     );
@@ -470,6 +481,7 @@ class _HomeTabState extends State<HomeTab> {
   }
 
   Widget _budgetLayout({
+    Id? id,
     required Widget icon,
     required String label,
     required String subLabel,
@@ -486,7 +498,9 @@ class _HomeTabState extends State<HomeTab> {
                 : () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => BudgetScreen()),
+                      MaterialPageRoute(
+                        builder: (context) => BudgetScreen(budgetId: id),
+                      ),
                     );
                   },
             child: SizedBox(
@@ -571,6 +585,7 @@ class _HomeTabState extends State<HomeTab> {
     }
 
     return _budgetLayout(
+      id: budget.id,
       icon: HugeIcon(
         icon: budget.type.icon,
         size: 34,

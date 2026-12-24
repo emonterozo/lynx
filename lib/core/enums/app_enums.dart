@@ -29,7 +29,7 @@ enum WalletType {
   }
 }
 
-enum DebtType {
+enum LoanType {
   installment(
     'installment',
     'Installment',
@@ -46,12 +46,12 @@ enum DebtType {
   final String label;
   final List<List<dynamic>> icon;
 
-  const DebtType(this.value, this.label, this.icon);
+  const LoanType(this.value, this.label, this.icon);
 
-  static DebtType fromString(String value) {
-    return DebtType.values.firstWhere(
+  static LoanType fromString(String value) {
+    return LoanType.values.firstWhere(
       (e) => e.value == value,
-      orElse: () => DebtType.installment,
+      orElse: () => LoanType.installment,
     );
   }
 }
@@ -149,3 +149,5 @@ enum FlowType {
 }
 
 enum SourceType { wallet, creditCard, person }
+
+enum WalletCardDisplayType { card, hero }

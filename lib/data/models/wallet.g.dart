@@ -27,53 +27,33 @@ const WalletSchema = CollectionSchema(
       name: r'endDate',
       type: IsarType.dateTime,
     ),
-    r'financialProgress': PropertySchema(
-      id: 2,
-      name: r'financialProgress',
-      type: IsarType.double,
-    ),
     r'goalAmount': PropertySchema(
-      id: 3,
+      id: 2,
       name: r'goalAmount',
       type: IsarType.double,
     ),
     r'isArchived': PropertySchema(
-      id: 4,
+      id: 3,
       name: r'isArchived',
       type: IsarType.bool,
     ),
-    r'isLiquidated': PropertySchema(
-      id: 5,
-      name: r'isLiquidated',
-      type: IsarType.bool,
-    ),
     r'name': PropertySchema(
-      id: 6,
+      id: 4,
       name: r'name',
       type: IsarType.string,
     ),
-    r'progress': PropertySchema(
-      id: 7,
-      name: r'progress',
-      type: IsarType.double,
-    ),
     r'showBalance': PropertySchema(
-      id: 8,
+      id: 5,
       name: r'showBalance',
       type: IsarType.bool,
     ),
     r'startDate': PropertySchema(
-      id: 9,
+      id: 6,
       name: r'startDate',
       type: IsarType.dateTime,
     ),
-    r'timeProgress': PropertySchema(
-      id: 10,
-      name: r'timeProgress',
-      type: IsarType.double,
-    ),
     r'type': PropertySchema(
-      id: 11,
+      id: 7,
       name: r'type',
       type: IsarType.byte,
       enumMap: _WallettypeEnumValueMap,
@@ -125,16 +105,12 @@ void _walletSerialize(
 ) {
   writer.writeDouble(offsets[0], object.balance);
   writer.writeDateTime(offsets[1], object.endDate);
-  writer.writeDouble(offsets[2], object.financialProgress);
-  writer.writeDouble(offsets[3], object.goalAmount);
-  writer.writeBool(offsets[4], object.isArchived);
-  writer.writeBool(offsets[5], object.isLiquidated);
-  writer.writeString(offsets[6], object.name);
-  writer.writeDouble(offsets[7], object.progress);
-  writer.writeBool(offsets[8], object.showBalance);
-  writer.writeDateTime(offsets[9], object.startDate);
-  writer.writeDouble(offsets[10], object.timeProgress);
-  writer.writeByte(offsets[11], object.type.index);
+  writer.writeDouble(offsets[2], object.goalAmount);
+  writer.writeBool(offsets[3], object.isArchived);
+  writer.writeString(offsets[4], object.name);
+  writer.writeBool(offsets[5], object.showBalance);
+  writer.writeDateTime(offsets[6], object.startDate);
+  writer.writeByte(offsets[7], object.type.index);
 }
 
 Wallet _walletDeserialize(
@@ -144,16 +120,16 @@ Wallet _walletDeserialize(
   Map<Type, List<int>> allOffsets,
 ) {
   final object = Wallet(
-    isArchived: reader.readBoolOrNull(offsets[4]) ?? false,
+    isArchived: reader.readBoolOrNull(offsets[3]) ?? false,
   );
   object.balance = reader.readDouble(offsets[0]);
   object.endDate = reader.readDateTimeOrNull(offsets[1]);
-  object.goalAmount = reader.readDoubleOrNull(offsets[3]);
+  object.goalAmount = reader.readDoubleOrNull(offsets[2]);
   object.id = id;
-  object.name = reader.readString(offsets[6]);
-  object.showBalance = reader.readBool(offsets[8]);
-  object.startDate = reader.readDateTimeOrNull(offsets[9]);
-  object.type = _WallettypeValueEnumMap[reader.readByteOrNull(offsets[11])] ??
+  object.name = reader.readString(offsets[4]);
+  object.showBalance = reader.readBool(offsets[5]);
+  object.startDate = reader.readDateTimeOrNull(offsets[6]);
+  object.type = _WallettypeValueEnumMap[reader.readByteOrNull(offsets[7])] ??
       WalletType.general;
   return object;
 }
@@ -170,24 +146,16 @@ P _walletDeserializeProp<P>(
     case 1:
       return (reader.readDateTimeOrNull(offset)) as P;
     case 2:
-      return (reader.readDouble(offset)) as P;
-    case 3:
       return (reader.readDoubleOrNull(offset)) as P;
-    case 4:
+    case 3:
       return (reader.readBoolOrNull(offset) ?? false) as P;
+    case 4:
+      return (reader.readString(offset)) as P;
     case 5:
       return (reader.readBool(offset)) as P;
     case 6:
-      return (reader.readString(offset)) as P;
-    case 7:
-      return (reader.readDouble(offset)) as P;
-    case 8:
-      return (reader.readBool(offset)) as P;
-    case 9:
       return (reader.readDateTimeOrNull(offset)) as P;
-    case 10:
-      return (reader.readDouble(offset)) as P;
-    case 11:
+    case 7:
       return (_WallettypeValueEnumMap[reader.readByteOrNull(offset)] ??
           WalletType.general) as P;
     default:
@@ -575,69 +543,6 @@ extension WalletQueryFilter on QueryBuilder<Wallet, Wallet, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition> financialProgressEqualTo(
-    double value, {
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'financialProgress',
-        value: value,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition>
-      financialProgressGreaterThan(
-    double value, {
-    bool include = false,
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'financialProgress',
-        value: value,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition> financialProgressLessThan(
-    double value, {
-    bool include = false,
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'financialProgress',
-        value: value,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition> financialProgressBetween(
-    double lower,
-    double upper, {
-    bool includeLower = true,
-    bool includeUpper = true,
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'financialProgress',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
   QueryBuilder<Wallet, Wallet, QAfterFilterCondition> goalAmountIsNull() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(const FilterCondition.isNull(
@@ -778,16 +683,6 @@ extension WalletQueryFilter on QueryBuilder<Wallet, Wallet, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition> isLiquidatedEqualTo(
-      bool value) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'isLiquidated',
-        value: value,
-      ));
-    });
-  }
-
   QueryBuilder<Wallet, Wallet, QAfterFilterCondition> nameEqualTo(
     String value, {
     bool caseSensitive = true,
@@ -917,68 +812,6 @@ extension WalletQueryFilter on QueryBuilder<Wallet, Wallet, QFilterCondition> {
     });
   }
 
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition> progressEqualTo(
-    double value, {
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'progress',
-        value: value,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition> progressGreaterThan(
-    double value, {
-    bool include = false,
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'progress',
-        value: value,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition> progressLessThan(
-    double value, {
-    bool include = false,
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'progress',
-        value: value,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition> progressBetween(
-    double lower,
-    double upper, {
-    bool includeLower = true,
-    bool includeUpper = true,
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'progress',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
   QueryBuilder<Wallet, Wallet, QAfterFilterCondition> showBalanceEqualTo(
       bool value) {
     return QueryBuilder.apply(this, (query) {
@@ -1054,68 +887,6 @@ extension WalletQueryFilter on QueryBuilder<Wallet, Wallet, QFilterCondition> {
         includeLower: includeLower,
         upper: upper,
         includeUpper: includeUpper,
-      ));
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition> timeProgressEqualTo(
-    double value, {
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'timeProgress',
-        value: value,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition> timeProgressGreaterThan(
-    double value, {
-    bool include = false,
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'timeProgress',
-        value: value,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition> timeProgressLessThan(
-    double value, {
-    bool include = false,
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'timeProgress',
-        value: value,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterFilterCondition> timeProgressBetween(
-    double lower,
-    double upper, {
-    bool includeLower = true,
-    bool includeUpper = true,
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'timeProgress',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        epsilon: epsilon,
       ));
     });
   }
@@ -1203,18 +974,6 @@ extension WalletQuerySortBy on QueryBuilder<Wallet, Wallet, QSortBy> {
     });
   }
 
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> sortByFinancialProgress() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'financialProgress', Sort.asc);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> sortByFinancialProgressDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'financialProgress', Sort.desc);
-    });
-  }
-
   QueryBuilder<Wallet, Wallet, QAfterSortBy> sortByGoalAmount() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'goalAmount', Sort.asc);
@@ -1239,18 +998,6 @@ extension WalletQuerySortBy on QueryBuilder<Wallet, Wallet, QSortBy> {
     });
   }
 
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> sortByIsLiquidated() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'isLiquidated', Sort.asc);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> sortByIsLiquidatedDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'isLiquidated', Sort.desc);
-    });
-  }
-
   QueryBuilder<Wallet, Wallet, QAfterSortBy> sortByName() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'name', Sort.asc);
@@ -1260,18 +1007,6 @@ extension WalletQuerySortBy on QueryBuilder<Wallet, Wallet, QSortBy> {
   QueryBuilder<Wallet, Wallet, QAfterSortBy> sortByNameDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'name', Sort.desc);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> sortByProgress() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'progress', Sort.asc);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> sortByProgressDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'progress', Sort.desc);
     });
   }
 
@@ -1296,18 +1031,6 @@ extension WalletQuerySortBy on QueryBuilder<Wallet, Wallet, QSortBy> {
   QueryBuilder<Wallet, Wallet, QAfterSortBy> sortByStartDateDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startDate', Sort.desc);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> sortByTimeProgress() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'timeProgress', Sort.asc);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> sortByTimeProgressDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'timeProgress', Sort.desc);
     });
   }
 
@@ -1349,18 +1072,6 @@ extension WalletQuerySortThenBy on QueryBuilder<Wallet, Wallet, QSortThenBy> {
     });
   }
 
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> thenByFinancialProgress() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'financialProgress', Sort.asc);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> thenByFinancialProgressDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'financialProgress', Sort.desc);
-    });
-  }
-
   QueryBuilder<Wallet, Wallet, QAfterSortBy> thenByGoalAmount() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'goalAmount', Sort.asc);
@@ -1397,18 +1108,6 @@ extension WalletQuerySortThenBy on QueryBuilder<Wallet, Wallet, QSortThenBy> {
     });
   }
 
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> thenByIsLiquidated() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'isLiquidated', Sort.asc);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> thenByIsLiquidatedDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'isLiquidated', Sort.desc);
-    });
-  }
-
   QueryBuilder<Wallet, Wallet, QAfterSortBy> thenByName() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'name', Sort.asc);
@@ -1418,18 +1117,6 @@ extension WalletQuerySortThenBy on QueryBuilder<Wallet, Wallet, QSortThenBy> {
   QueryBuilder<Wallet, Wallet, QAfterSortBy> thenByNameDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'name', Sort.desc);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> thenByProgress() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'progress', Sort.asc);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> thenByProgressDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'progress', Sort.desc);
     });
   }
 
@@ -1454,18 +1141,6 @@ extension WalletQuerySortThenBy on QueryBuilder<Wallet, Wallet, QSortThenBy> {
   QueryBuilder<Wallet, Wallet, QAfterSortBy> thenByStartDateDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startDate', Sort.desc);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> thenByTimeProgress() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'timeProgress', Sort.asc);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QAfterSortBy> thenByTimeProgressDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'timeProgress', Sort.desc);
     });
   }
 
@@ -1495,12 +1170,6 @@ extension WalletQueryWhereDistinct on QueryBuilder<Wallet, Wallet, QDistinct> {
     });
   }
 
-  QueryBuilder<Wallet, Wallet, QDistinct> distinctByFinancialProgress() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'financialProgress');
-    });
-  }
-
   QueryBuilder<Wallet, Wallet, QDistinct> distinctByGoalAmount() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'goalAmount');
@@ -1513,22 +1182,10 @@ extension WalletQueryWhereDistinct on QueryBuilder<Wallet, Wallet, QDistinct> {
     });
   }
 
-  QueryBuilder<Wallet, Wallet, QDistinct> distinctByIsLiquidated() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'isLiquidated');
-    });
-  }
-
   QueryBuilder<Wallet, Wallet, QDistinct> distinctByName(
       {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'name', caseSensitive: caseSensitive);
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QDistinct> distinctByProgress() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'progress');
     });
   }
 
@@ -1541,12 +1198,6 @@ extension WalletQueryWhereDistinct on QueryBuilder<Wallet, Wallet, QDistinct> {
   QueryBuilder<Wallet, Wallet, QDistinct> distinctByStartDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'startDate');
-    });
-  }
-
-  QueryBuilder<Wallet, Wallet, QDistinct> distinctByTimeProgress() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'timeProgress');
     });
   }
 
@@ -1576,12 +1227,6 @@ extension WalletQueryProperty on QueryBuilder<Wallet, Wallet, QQueryProperty> {
     });
   }
 
-  QueryBuilder<Wallet, double, QQueryOperations> financialProgressProperty() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'financialProgress');
-    });
-  }
-
   QueryBuilder<Wallet, double?, QQueryOperations> goalAmountProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'goalAmount');
@@ -1594,21 +1239,9 @@ extension WalletQueryProperty on QueryBuilder<Wallet, Wallet, QQueryProperty> {
     });
   }
 
-  QueryBuilder<Wallet, bool, QQueryOperations> isLiquidatedProperty() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'isLiquidated');
-    });
-  }
-
   QueryBuilder<Wallet, String, QQueryOperations> nameProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'name');
-    });
-  }
-
-  QueryBuilder<Wallet, double, QQueryOperations> progressProperty() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'progress');
     });
   }
 
@@ -1621,12 +1254,6 @@ extension WalletQueryProperty on QueryBuilder<Wallet, Wallet, QQueryProperty> {
   QueryBuilder<Wallet, DateTime?, QQueryOperations> startDateProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'startDate');
-    });
-  }
-
-  QueryBuilder<Wallet, double, QQueryOperations> timeProgressProperty() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'timeProgress');
     });
   }
 

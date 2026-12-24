@@ -1,5 +1,4 @@
 import 'package:isar/isar.dart';
-
 import '../../data/models/credit_card.dart';
 import '../../data/models/person.dart';
 import '../../data/models/transaction.dart';
@@ -157,6 +156,25 @@ class TransactionService {
         person.balance -= tx.amount;
         await isar.persons.put(person);
       }
+    }
+  }
+
+  Future<String> getSourceName({
+    required SourceType sourceType,
+    required Id sourceId,
+  }) async {
+    switch (sourceType) {
+      case SourceType.wallet:
+        final wallet = await isar.wallets.get(sourceId);
+        return wallet?.name ?? '';
+
+      case SourceType.creditCard:
+        final card = await isar.creditCards.get(sourceId);
+        return card?.name ?? '';
+
+      case SourceType.person:
+        final person = await isar.persons.get(sourceId);
+        return person?.name ?? '';
     }
   }
 }
